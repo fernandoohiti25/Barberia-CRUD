@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../sections/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../sections/menu'); %>
+
+        <main class="container mt-5">
+
+            <h1>Listado de citas</h1>
+            <a <a href="/insertarCita" class="btn btn-success mt-3">
+                Nueva cita
+            </a>
+            <div class="card mt-4">
+
+                <div class="card-header bg-dark text-white">
+                    Citas registradas
+                </div>
+
+                <div class="card-body table-responsive">
+
+                    <table class="table table-bordered table-striped">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Servicio</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% citas.forEach(cita=> { %>
+
+                                <tr>
+                                    <td>
+                                        <%= cita.idcita %>
+                                    </td>
+                                    <td>
+                                        <%= cita.nombreCliente %>
+                                    </td>
+                                    <td>
+                                        <%= cita.telefono %>
+                                    </td>
+                                    <td>
+                                        <%= cita.servicio %>
+                                    </td>
+                                    <td>
+                                        <%= cita.fecha %>
+                                    </td>
+                                    <td>
+                                        <%= cita.hora %>
+                                    </td>
+                                    <td>$<%= cita.precio %>
+                                    </td>
+
+                                    <td>
+
+                                        <form action="/cambiarEstado/<%= cita.idcita %>" method="POST">
+
+                                            <select name="estado"
+                                                class="form-select form-select-sm
+                                                            <%= cita.estado === 'Pendiente' ? 'bg-warning text-dark' :
+                                                                cita.estado === 'Finalizada' ? 'bg-success text-white' :
+                                                                cita.estado === 'Cancelada' ? 'bg-danger text-white' : '' %>"
+                                                onchange="this.form.submit()">
+
+                                                <option value="Pendiente" <%=cita.estado==='Pendiente' ? 'selected' : ''
+                                                    %>>
+                                                    Pendiente
+                                                </option>
+
+                                                <option value="Finalizada" <%=cita.estado==='Finalizada' ? 'selected'
+                                                    : '' %>>
+                                                    Finalizada
+                                                </option>
+
+                                                <option value="Cancelada" <%=cita.estado==='Cancelada' ? 'selected' : ''
+                                                    %>>
+                                                    Cancelada
+                                                </option>
+
+                                            </select>
+
+                                        </form>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a href="/modificarCita/<%= cita.idcita %>" class="btn btn-warning btn-sm">
+
+                                            Modificar
+
+                                        </a>
+
+                                        <form action="/eliminarCita/<%= cita.idcita %>" method="POST" class="d-inline"
+                                            onsubmit="return confirm('¿Estas seguro de eliminar esta cita?');">
+
+                                            <button type="submit" class="btn btn-danger btn-sm">
+
+                                                Eliminar
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                                <% }); %>
+
+                                    <% if (citas.length===0) { %>
+
+                                        <tr>
+                                            <td colspan="9" class="text-center">
+                                                No hay citas registradas.
+                                            </td>
+                                        </tr>
+
+                                        <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <%- include('../sections/footer'); %>
+
+</body>
+
+</html>
